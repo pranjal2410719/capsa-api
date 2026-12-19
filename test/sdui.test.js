@@ -73,3 +73,15 @@ test('POST /api/sdui/publish enforces auth, schema, and updates ETag', async () 
   assert.equal(ok.json().ok, true);
   await app.close();
 });
+
+test('GET /status and /api/status return 200', async () => {
+  const app = buildServer(testConfig);
+  const html = await app.inject({ method: 'GET', url: '/status' });
+  assert.equal(html.statusCode, 200);
+  assert.match(html.headers['content-type'], /text\/html/);
+
+  const json = await app.inject({ method: 'GET', url: '/api/status' });
+  assert.equal(json.statusCode, 200);
+  assert.equal(json.json().days, 90);
+  await app.close();
+});
