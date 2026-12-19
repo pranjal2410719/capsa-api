@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: capsa-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ADMIN_PUBLISH_KEY
+        generateValue: true
