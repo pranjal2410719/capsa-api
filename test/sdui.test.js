@@ -85,3 +85,20 @@ test('GET /status and /api/status return 200', async () => {
   assert.equal(json.json().days, 90);
   await app.close();
 });
+
+test('GET /api/sdui/profile returns ETag and 304 on If-None-Match', async () => {
+  const app = buildServer(testConfig);
+  const first = await app.inject({ method: 'GET', url: '/api/sdui/profile?v=1' });
+  assert.equal(first.statusCode, 200);
+  assert.equal(first.json().screen, 'profile');
+  const etag = first.headers.etag;
+  assert.ok(etag);
+
+  const second = await app.inject({
+    method: 'GET',
+    url: '/api/sdui/profile?v=1',
+    headers: { 'if-none-match': etag },
+  });
+  assert.equal(second.statusCode, 304);
+  await app.close();
+});

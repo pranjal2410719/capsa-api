@@ -19,6 +19,16 @@ export async function sduiRoutes(app, { store, config }) {
     return reply.code(200).send(payload);
   });
 
+  app.get('/api/sdui/profile', async (req, reply) => {
+    const { payload, etag } = store.getProfile();
+    reply.header('ETag', etag);
+    reply.header('Cache-Control', 'public, max-age=60, s-maxage=300');
+    if (req.headers['if-none-match'] === etag) {
+      return reply.code(304).send();
+    }
+    return reply.code(200).send(payload);
+  });
+
   app.post(
     '/api/sdui/publish',
     {

@@ -24,6 +24,53 @@ export function createMemorySduiStore() {
     ],
   };
 
+  let currentProfile = {
+    schemaVersion: 1,
+    screen: 'profile',
+    updatedAt: new Date().toISOString(),
+    widgets: [
+      {
+        id: 'profile-hero',
+        type: 'profile_header',
+        badge: 'Protected Vault',
+        subtitle: 'Encrypted offline study workspace',
+      },
+      {
+        id: 'profile-stats',
+        type: 'stat_row',
+        items: [
+          { label: 'Enrolled', key: 'enrolled' },
+          { label: 'Saved', key: 'bookmarks' },
+          { label: 'Offline', key: 'offline' },
+        ],
+      },
+      {
+        id: 'menu-prefs',
+        type: 'menu_item',
+        title: 'Reading Preferences',
+        subtitle: 'Theme, font size, keep screen on',
+        icon: 'tune',
+        action: { type: 'open_preferences', id: 'reader_prefs' },
+      },
+      {
+        id: 'menu-alerts',
+        type: 'menu_item',
+        title: 'Alerts & Updates',
+        subtitle: 'One-way course notifications',
+        icon: 'notifications',
+        action: { type: 'open_alerts', id: 'alerts' },
+      },
+      {
+        id: 'menu-security',
+        type: 'menu_item',
+        title: 'Content Protection',
+        subtitle: 'FLAG_SECURE active in all readers',
+        icon: 'shield',
+        action: { type: 'open_preferences', id: 'reader_prefs' },
+      },
+    ],
+  };
+
   function computeEtag(payload) {
     const hash = createHash('sha256')
       .update(JSON.stringify(payload))
@@ -42,6 +89,16 @@ export function createMemorySduiStore() {
         updatedAt: new Date().toISOString(),
       };
       return { payload: current, etag: computeEtag(current) };
+    },
+    getProfile() {
+      return { payload: currentProfile, etag: computeEtag(currentProfile) };
+    },
+    setProfile(next) {
+      currentProfile = {
+        ...next,
+        updatedAt: new Date().toISOString(),
+      };
+      return { payload: currentProfile, etag: computeEtag(currentProfile) };
     },
   };
 }
