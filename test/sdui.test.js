@@ -102,3 +102,14 @@ test('GET /api/sdui/profile returns ETag and 304 on If-None-Match', async () => 
   assert.equal(second.statusCode, 304);
   await app.close();
 });
+
+test('GET /api/app-config returns version gates and GitHub Releases URL', async () => {
+  const app = buildServer(testConfig);
+  const res = await app.inject({ method: 'GET', url: '/api/app-config' });
+  assert.equal(res.statusCode, 200);
+  const body = res.json();
+  assert.ok(body.minSupportedVersion);
+  assert.ok(body.latestVersion);
+  assert.ok(body.apkUrl.startsWith('https://github.com/'));
+  await app.close();
+});

@@ -7,6 +7,7 @@ import { createMemorySduiStore } from './store/sduiStore.js';
 import { healthRoutes } from './routes/health.js';
 import { sduiRoutes } from './routes/sdui.js';
 import { statusRoutes } from './routes/status.js';
+import { appConfigRoutes } from './routes/appConfig.js';
 
 export function buildServer(customConfig) {
   const config = customConfig ?? loadConfig();
@@ -23,6 +24,7 @@ export function buildServer(customConfig) {
   app.register(healthRoutes);
   app.register(sduiRoutes, { store, config });
   app.register(statusRoutes);
+  app.register(appConfigRoutes);
 
   return app;
 }
