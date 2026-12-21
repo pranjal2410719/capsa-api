@@ -35,7 +35,6 @@ export async function sduiRoutes(app, { store, config }) {
       config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     },
     async (req, reply) => {
-      // TODO(supabase): verify Supabase JWT role instructor|admin
       if (!config.ADMIN_PUBLISH_KEY) {
         return reply.code(503).send({ error: 'Publish key not configured' });
       }

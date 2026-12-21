@@ -93,12 +93,5 @@ export function createMemorySduiStore() {
     getProfile() {
       return { payload: currentProfile, etag: computeEtag(currentProfile) };
     },
-    setProfile(next) {
-      currentProfile = {
-        ...next,
-        updatedAt: new Date().toISOString(),
-      };
-      return { payload: currentProfile, etag: computeEtag(currentProfile) };
-    },
   };
 }
